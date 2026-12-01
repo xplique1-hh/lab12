@@ -12,6 +12,8 @@ struct novel {
 };
 
 typedef struct novel Novel;
+
+/* РћР±СЉСЏРІР»РµРЅРёСЏ С„СѓРЅРєС†РёР№ */
 int writefile(char* fname, Novel* a, int size);
 int readfile(char* fname, Novel* a, int size);
 void show(Novel n);
@@ -33,6 +35,13 @@ int main(void)
     {
         show_menu();
         scanf("%d", &choice);
+
+        if (count == 0 && (choice == 2 || choice == 4 || choice == 5))
+        {
+            printf("РќРµС‚ РґР°РЅРЅС‹С…. РЎРЅР°С‡Р°Р»Р° РІРІРµРґРёС‚Рµ РєРЅРёРіРё РёР»Рё РїСЂРѕС‡РёС‚Р°Р№С‚Рµ РёС… РёР· С„Р°Р№Р»Р°.\n");
+            continue;
+        }
+
         switch (choice)
         {
         case 1:
@@ -44,9 +53,9 @@ int main(void)
             break;
         case 3:
             count = readfile("novels.txt", a, 3);
-            if (count)
+            if (count > 0)
             {
-                printf("Прочитано книг из файла: %d\n", count);
+                printf("РџСЂРѕС‡РёС‚Р°РЅРѕ РєРЅРёРі РёР· С„Р°Р№Р»Р°: %d\n", count);
             }
             break;
         case 4:
@@ -56,23 +65,25 @@ int main(void)
             select_books(a, count);
             break;
         case 0:
-            printf("Работа завершена.\n");
+            printf("Р Р°Р±РѕС‚Р° Р·Р°РІРµСЂС€РµРЅР°.\n");
             break;
         default:
-            printf("Неверный выбор. Выберите пункт меню заново.\n");
+            printf("РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ. Р’С‹Р±РµСЂРёС‚Рµ РїСѓРЅРєС‚ РјРµРЅСЋ Р·Р°РЅРѕРІРѕ.\n");
         }
     } while (choice != 0);
 
     system("pause");
     return 0;
 }
+
+/* Р¤СѓРЅРєС†РёРё */
 int writefile(char* fname, Novel* a, int size)
 {
     FILE* out;
 
     if ((out = fopen(fname, "wt")) == NULL)
     {
-        printf("Ошибка открытия файла для записи\n");
+        printf("РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р° РґР»СЏ Р·Р°РїРёСЃРё\n");
         return 0;
     }
 
@@ -84,7 +95,7 @@ int writefile(char* fname, Novel* a, int size)
     }
 
     fclose(out);
-    printf("\nДанные успешно внесены в файл %s!\n\n", fname);
+    printf("\nР”Р°РЅРЅС‹Рµ СѓСЃРїРµС€РЅРѕ РІРЅРµСЃРµРЅС‹ РІ С„Р°Р№Р» %s!\n\n", fname);
     return 1;
 }
 
@@ -95,7 +106,7 @@ int readfile(char* fname, Novel* a, int size)
 
     if ((in = fopen(fname, "rt")) == NULL)
     {
-        printf("Ошибка открытия файла для чтения\n");
+        printf("РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р° РґР»СЏ С‡С‚РµРЅРёСЏ\n");
         return 0;
     }
 
@@ -112,38 +123,38 @@ int readfile(char* fname, Novel* a, int size)
 
 void show(Novel n)
 {
-    printf("%s (%s), страниц: %d, оценка: %.1f, год издания: %d\n",
+    printf("%s (%s), СЃС‚СЂР°РЅРёС†: %d, РѕС†РµРЅРєР°: %.1f, РіРѕРґ РёР·РґР°РЅРёСЏ: %d\n",
         n.title, n.author, n.pages, n.rating, n.year);
 }
 
 void input_books(Novel* a, int size)
 {
-    printf("В названии и авторе вместо пробелов используйте знак _\n");
+    printf("Р’ РЅР°Р·РІР°РЅРёРё Рё Р°РІС‚РѕСЂРµ РІРјРµСЃС‚Рѕ РїСЂРѕР±РµР»РѕРІ РёСЃРїРѕР»СЊР·СѓР№С‚Рµ Р·РЅР°Рє _\n");
 
     for (int i = 0; i < size; i++)
     {
-        printf("\nРоман %d\n", i + 1);
+        printf("\nР РѕРјР°РЅ %d\n", i + 1);
 
-        printf("Название: ");
+        printf("РќР°Р·РІР°РЅРёРµ: ");
         scanf("%49s", a[i].title);
 
-        printf("Автор: ");
+        printf("РђРІС‚РѕСЂ: ");
         scanf("%49s", a[i].author);
 
-        printf("Количество страниц: ");
+        printf("РљРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚СЂР°РЅРёС†: ");
         scanf("%d", &a[i].pages);
 
-        printf("Средняя оценка (0-10): ");
+        printf("РЎСЂРµРґРЅСЏСЏ РѕС†РµРЅРєР° (0-10): ");
         scanf("%f", &a[i].rating);
 
-        printf("Год издания: ");
+        printf("Р“РѕРґ РёР·РґР°РЅРёСЏ: ");
         scanf("%d", &a[i].year);
     }
 }
 
 void show_books(Novel* a, int size)
 {
-    printf("Список книг:\n");
+    printf("РЎРїРёСЃРѕРє РєРЅРёРі:\n");
     for (int i = 0; i < size; i++)
     {
         show(a[i]);
@@ -155,7 +166,7 @@ void select_books(Novel* a, int size)
 {
     int found = 0;
 
-    printf("Романы с количеством страниц от 100 до 200 и оценкой больше 5:\n");
+    printf("Р РѕРјР°РЅС‹ СЃ РєРѕР»РёС‡РµСЃС‚РІРѕРј СЃС‚СЂР°РЅРёС† РѕС‚ 100 РґРѕ 200 Рё РѕС†РµРЅРєРѕР№ Р±РѕР»СЊС€Рµ 5:\n");
     for (int i = 0; i < size; i++)
     {
         if (a[i].pages >= 100 && a[i].pages <= 200 && a[i].rating > 5)
@@ -167,18 +178,18 @@ void select_books(Novel* a, int size)
 
     if (found == 0)
     {
-        printf("Подходящих романов нет.\n");
+        printf("РџРѕРґС…РѕРґСЏС‰РёС… СЂРѕРјР°РЅРѕРІ РЅРµС‚.\n");
     }
 }
 
 void show_menu(void)
 {
-    printf("\nМЕНЮ\n");
-    printf("1. Ввести три книги\n");
-    printf("2. Записать книги в файл\n");
-    printf("3. Прочитать книги из файла\n");
-    printf("4. Показать все книги\n");
-    printf("5. Показать книги: 100-200 страниц и оценка больше 5\n");
-    printf("0. Выход\n");
-    printf("Ваш выбор: ");
+    printf("\nРњР•РќР®\n");
+    printf("1. Р’РІРµСЃС‚Рё С‚СЂРё РєРЅРёРіРё\n");
+    printf("2. Р—Р°РїРёСЃР°С‚СЊ РєРЅРёРіРё РІ С„Р°Р№Р»\n");
+    printf("3. РџСЂРѕС‡РёС‚Р°С‚СЊ РєРЅРёРіРё РёР· С„Р°Р№Р»Р°\n");
+    printf("4. РџРѕРєР°Р·Р°С‚СЊ РІСЃРµ РєРЅРёРіРё\n");
+    printf("5. РџРѕРєР°Р·Р°С‚СЊ РєРЅРёРіРё: 100-200 СЃС‚СЂР°РЅРёС† Рё РѕС†РµРЅРєР° Р±РѕР»СЊС€Рµ 5\n");
+    printf("0. Р’С‹С…РѕРґ\n");
+    printf("Р’Р°С€ РІС‹Р±РѕСЂ: ");
 }
